@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товарів і кошик — Тема 6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Каталог товарів та кошик</h1>
+    <div class="summary-bar">
+      <p>Загальна вартість товарів у каталозі: <strong id="total-catalog-price">0 грн</strong></p>
+      <p>Товарів у кошику: <strong id="cart-count">0</strong></p>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="add-product-section">
+      <h2>Додати новий товар</h2>
+      <form id="add-product-form" class="product-form">
+        <div class="form-field">
+          <label for="product-name">Назва товару</label>
+          <input type="text" id="product-name" name="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="product-price">Ціна (грн)</label>
+          <input type="number" id="product-price" name="price" min="0" step="1" required>
+        </div>
+
+        <div class="form-field">
+          <label for="product-category">Категорія</label>
+          <input type="text" id="product-category" name="category" required>
+        </div>
+
+        <div class="form-field">
+          <label for="product-stock">Кількість на складі</label>
+          <input type="number" id="product-stock" name="stock" min="0" step="1" value="1" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Додати товар</button>
+      </form>
+    </section>
+
+    <section class="catalog-section">
+      <h2>Каталог</h2>
+      <div id="category-filters" class="filters-bar"></div>
+      <div id="products-list" class="products-grid"></div>
+    </section>
+
+    <section class="cart-section">
+      <h2>Кошик</h2>
+      <ul id="cart-items" class="cart-list"></ul>
+      <p class="cart-total">Сума в кошику: <strong id="cart-total-price">0 грн</strong></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
